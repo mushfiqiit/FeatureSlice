@@ -8,7 +8,7 @@ import picocli.CommandLine.Command;
         mixinStandardHelpOptions = true,
         versionProvider = FeatureSliceCli.Version.class,
         description = "Extract independently executable feature subsystems from existing repositories.",
-        subcommands = {EnvCommand.class, HotcrpCommand.class, CommandLine.HelpCommand.class})
+        subcommands = {EnvCommand.class, HotcrpCommand.class, IndexCommand.class, CommandLine.HelpCommand.class})
 public final class FeatureSliceCli implements Runnable {
     public static final int EXIT_OK = 0;
     public static final int EXIT_FAILED = 1;

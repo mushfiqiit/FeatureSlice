@@ -1,0 +1,2 @@
+# Unversioned names in queries resolve through the highest "all" schema.
+schema all.1 : fsphp.1 {}

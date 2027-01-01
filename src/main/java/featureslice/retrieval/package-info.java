@@ -1,5 +1,7 @@
 /**
- * Code retrieval: locating the code relevant to a feature description, planned on top of Glean
- * queries over the index. Not implemented in milestone 1.
+ * Retrieval over an indexed repository: structured queries against Glean
+ * ({@link featureslice.retrieval.StructuredRetrieval}, Angle), text search over every tracked file
+ * at the indexed commit ({@link featureslice.retrieval.TextSearchService}) as a supplement, and
+ * exact source access ({@link featureslice.retrieval.SourceCodeReader}).
  */
 package featureslice.retrieval;

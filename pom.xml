@@ -21,6 +21,7 @@
     <picocli.version>4.7.6</picocli.version>
     <jackson.version>2.18.2</jackson.version>
     <junit.version>5.11.4</junit.version>
+    <antlr.version>4.13.2</antlr.version>
   </properties>
 
   <dependencies>
@@ -33,6 +34,11 @@
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
       <version>${jackson.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.antlr</groupId>
+      <artifactId>antlr4-runtime</artifactId>
+      <version>${antlr.version}</version>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
@@ -62,6 +68,22 @@
                   <version>[3.6.3,)</version>
                 </requireMavenVersion>
               </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- PHP grammar (grammars-v4, vendored; see third_party/grammars-v4-php/PROVENANCE.md). -->
+      <plugin>
+        <groupId>org.antlr</groupId>
+        <artifactId>antlr4-maven-plugin</artifactId>
+        <version>${antlr.version}</version>
+        <executions>
+          <execution>
+            <goals><goal>antlr4</goal></goals>
+            <configuration>
+              <visitor>true</visitor>
+              <listener>false</listener>
             </configuration>
           </execution>
         </executions>

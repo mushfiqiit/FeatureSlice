@@ -39,6 +39,21 @@ class FeatureSliceCliTest {
     }
 
     @Test
+    void indexHelpListsSubcommands() {
+        String[] r = run("index", "--help");
+        assertEquals("0", r[0]);
+        for (String sub : new String[] {"setup", "parser-check", "build", "query", "search", "source", "verify"}) {
+            assertTrue(r[1].contains(sub), sub);
+        }
+    }
+
+    @Test
+    void indexQueryWithoutGleanConfigurationFailsClearly() {
+        String[] r = run("index", "query", "--glean", "", "fsphp.File.1 _");
+        assertNotEquals("0", r[0]);
+    }
+
+    @Test
     void versionIsPrinted() {
         String[] r = run("--version");
         assertEquals("0", r[0]);

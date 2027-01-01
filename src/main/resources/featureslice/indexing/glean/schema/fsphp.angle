@@ -1,0 +1,145 @@
+# fsphp.1 -- FeatureSlice PHP index schema for Glean.
+#
+# Written by FeatureSlice (featureslice.indexing.glean). Glean has no PHP
+# indexer, so facts are produced by FeatureSlice's Java fact builder from
+# nikic/PHP-Parser syntax trees.
+#
+# Enum alternative order is part of the JSON encoding (enums are written as
+# their index) and must match the Java enums in featureslice.indexing.php.
+
+schema fsphp.1 {
+
+# One fact per database: which repository and commit the index describes.
+predicate IndexInfo :
+  {
+    repository : string,
+    commit : string,
+    indexer : string,
+    parser : string,
+    phpVersion : string,
+    createdAt : string,
+  }
+
+# Repository-relative path.
+predicate File : string
+
+type FileCategory = enum { source | test | config | documentation | asset | other }
+
+predicate FileInfo :
+  {
+    file : File,
+    sha256 : string,
+    lines : nat,
+    bytes : nat,
+    category : FileCategory,
+    parseErrors : nat,
+  }
+
+# 1-based lines, 1-based columns; end is inclusive.
+type Location =
+  {
+    file : File,
+    startLine : nat,
+    startColumn : nat,
+    endLine : nat,
+    endColumn : nat,
+  }
+
+type DeclarationKind =
+  enum { class_ | interface_ | trait_ | enum_ | function_ | method | property | classConstant | constant | enumCase }
+
+# qname: "Class", "Class::method", "Class::$property", "Class::CONSTANT",
+# "function", "CONSTANT"; namespaced names use "\" ("dmp\diff_match_patch").
+predicate Declaration :
+  {
+    qname : string,
+    name : string,
+    kind : DeclarationKind,
+    location : Location,
+    container : maybe Declaration,
+    modifiers : [string],
+  }
+
+predicate FileDeclaration : { file : File, declaration : Declaration }
+
+# PHP class, function and method names are case-insensitive.
+predicate DeclarationName : { lowerName : string, declaration : Declaration }
+
+predicate Member : { container : Declaration, member : Declaration }
+
+# resolved:   the target is determined statically and uniquely
+# ambiguous:  the name is known but the target is not unique or not certain
+#             (several definitions, or a receiver whose class is unknown)
+# unresolved: the name is known but no definition exists in the repository
+#             and it is not a PHP built-in
+# builtin:    a PHP built-in (internal function, class, constant, method)
+# dynamic:    the name is computed at runtime ($f(), new $c, $o->$m(), ...)
+type Resolution = enum { resolved | ambiguous | unresolved | builtin | dynamic }
+
+type ReferenceKind =
+  enum {
+    functionCall | methodCall | staticCall | instantiation | classReference |
+    constantFetch | classConstantFetch | propertyFetch | staticPropertyFetch
+  }
+
+# name: the referenced name as resolved by namespace rules ("" if dynamic);
+# for members, the member name; receiver: the receiver text for members
+# ("$this", "self", "$csv", "CsvParser"), otherwise "".
+predicate Reference :
+  {
+    kind : ReferenceKind,
+    name : string,
+    receiver : string,
+    location : Location,
+    enclosing : maybe Declaration,
+    resolution : Resolution,
+    targets : [Declaration],
+  }
+
+predicate ReferenceTarget : { target : Declaration, reference : Reference }
+
+type CallKind = enum { function_ | method | static_ }
+
+predicate Call :
+  {
+    reference : Reference,
+    callKind : CallKind,
+    argumentCount : nat,
+    nullsafe : bool,
+  }
+
+predicate Instantiation :
+  {
+    reference : Reference,
+    argumentCount : nat,
+    anonymousClass : maybe Declaration,
+  }
+
+type InheritanceKind = enum { extends_ | implements_ | usesTrait }
+
+predicate Inheritance :
+  {
+    child : Declaration,
+    kind : InheritanceKind,
+    parentName : string,
+    location : Location,
+    resolution : Resolution,
+    parents : [Declaration],
+  }
+
+predicate InheritanceTarget : { parent : Declaration, inheritance : Inheritance }
+
+type IncludeKind = enum { include_ | includeOnce | require_ | requireOnce }
+
+predicate Include :
+  {
+    file : File,
+    kind : IncludeKind,
+    expression : string,
+    location : Location,
+    enclosing : maybe Declaration,
+    resolution : Resolution,
+    target : maybe File,
+  }
+
+}
