@@ -1,0 +1,10 @@
+# Maven build output
+/target/
+# Original repositories are obtained with `featureslice hotcrp fetch`; never committed
+/upstream/
+# Generated artifacts (baselines, extracted subsystems); each carries its own provenance.json
+/workspace/
+.idea/
+*.iml
+.vscode/
+.DS_Store

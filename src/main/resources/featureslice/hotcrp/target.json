@@ -1,0 +1,14 @@
+{
+  "name": "hotcrp",
+  "repository": "https://github.com/kohler/hotcrp.git",
+  "commit": "c01f5fc17762b406f2e4f42c0f8cccafafa836c0",
+  "commitDate": "2026-12-24T13:27:45-05:00",
+  "defaultCheckout": "upstream/hotcrp",
+  "language": "php",
+  "minPhpVersion": "8.1.0",
+  "testedPhpVersions": ["8.1", "8.2", "8.3", "8.4", "8.5"],
+  "requiredPhpExtensions": ["ctype", "json", "mbstring", "intl", "mysqli"],
+  "bootstrap": "src/init.php",
+  "autoloader": "src/siteloader.php",
+  "demos": ["csv_parser"]
+}

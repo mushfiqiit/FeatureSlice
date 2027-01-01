@@ -1,0 +1,5 @@
+{
+  "content": "# comment line\nname,score\n\nalice,3\n# another\nbob,4\n",
+  "header": true,
+  "comment_prefix": "#"
+}

@@ -1,0 +1,4 @@
+{
+  "content": "paper,title,decision\n1,\"Foo, bar\",accept\n2,Baz,reject\n",
+  "header": true
+}

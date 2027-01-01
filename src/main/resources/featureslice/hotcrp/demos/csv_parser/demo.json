@@ -1,0 +1,17 @@
+{
+  "name": "csv_parser",
+  "description": "Parse CSV/TSV/pipe-separated text into rows, optionally keyed by a header row, using HotCRP's CsvParser.",
+  "driver": "run_case.php",
+  "upstreamTestGlob": "test_csv*",
+  "primaryClass": "CsvParser",
+  "primaryFile": "lib/csv.php",
+  "cases": [
+    "basic_lists",
+    "comments_and_blanks",
+    "guess_bar",
+    "header_map",
+    "quoted_fields",
+    "tab_separated",
+    "unicode"
+  ]
+}
